@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Points d’eau du Borgou — observatoire</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="lib/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="lib/markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="titre">
+      <h1>Points d’eau du Borgou</h1>
+      <p>Quels ouvrages ont été déclarés fonctionnels lors des relevés ?</p>
+    </div>
+    <div class="filtres">
+      <label>État
+        <select id="etat">
+          <option value="">Tous les états</option>
+          <option>Fonctionnel</option>
+          <option>Fonctionnel, à réparer</option>
+          <option>Non fonctionnel</option>
+          <option>Abandonné</option>
+        </select>
+      </label>
+      <label>Commune
+        <select id="commune"><option value="">Toutes les communes</option></select>
+      </label>
+      <strong id="compte" aria-live="polite">Chargement…</strong>
+    </div>
+  </header>
+  <main>
+    <div id="carte" role="application" aria-label="Carte interactive des points d’eau et indicateurs communaux du Borgou"></div>
+    <aside>
+      <h2>À propos des données</h2>
+      <p>Points d’eau relevés de novembre 2014 à février 2015. Ils ne décrivent pas la situation actuelle.</p>
+      <p>Le taux communal est la part des points déclarés « Fonctionnel » parmi tous les points déclarés dans la commune. Les communes comptant moins de 30 points sont grisées.</p>
+      <p>Sources : WPdx et ministère chargé de l’Eau ; limites communales geoBoundaries ; population INSAE, RGPH4 (2013).</p>
+      <p id="erreur" role="status"></p>
+    </aside>
+  </main>
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="lib/markercluster/leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
